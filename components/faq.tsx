@@ -44,7 +44,7 @@ export function FAQ() {
   }
 
   return (
-    <section id="faq" className="py-20 md:py-29">
+    <section id="faq" className="py-20 md:py-29 bg-background text-foreground">
       <div className="container mx-auto px-6 md:px-12">
         <div className="max-w-3xl mb-16">
           <p className="text-muted-foreground text-sm tracking-[0.3em] uppercase mb-6">FAQ</p>
@@ -64,16 +64,14 @@ export function FAQ() {
                   {faq.question}
                 </span>
                 <Plus
-                  className={`w-6 h-6 text-foreground flex-shrink-0 transition-transform duration-300 ${
-                    openIndex === index ? "rotate-45" : "rotate-0"
-                  }`}
+                  className={`w-6 h-6 text-foreground flex-shrink-0 transition-transform duration-300 ${openIndex === index ? "rotate-45" : "rotate-0"
+                    }`}
                   strokeWidth={1.5}
                 />
               </button>
               <div
-                className={`overflow-hidden transition-all duration-500 ease-in-out ${
-                  openIndex === index ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-                }`}
+                className={`overflow-hidden transition-all duration-500 ease-in-out ${openIndex === index ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+                  }`}
               >
                 <p className="text-muted-foreground leading-relaxed pb-6 pr-12">{faq.answer}</p>
               </div>

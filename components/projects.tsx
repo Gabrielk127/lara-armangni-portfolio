@@ -66,7 +66,7 @@ export function Projects() {
   }, [])
 
   return (
-    <section id="projects" className="py-32 md:py-29 bg-secondary/50">
+    <section id="projects" className="py-32 md:py-29 bg-secondary/50 text-foreground">
       <div className="container mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
           <div>
@@ -90,13 +90,12 @@ export function Projects() {
               onMouseEnter={() => setHoveredId(project.id)}
               onMouseLeave={() => setHoveredId(null)}
             >
-              <div ref={(el) => (imageRefs.current[index] = el)} className="relative overflow-hidden aspect-[4/3] mb-6">
+              <div ref={(el) => { imageRefs.current[index] = el }} className="relative overflow-hidden aspect-[4/3] mb-6">
                 <img
                   src={project.image || "/placeholder.svg"}
                   alt={project.title}
-                  className={`w-full h-full object-cover transition-transform duration-700 ${
-                    hoveredId === project.id ? "scale-105" : "scale-100"
-                  }`}
+                  className={`w-full h-full object-cover transition-transform duration-700 ${hoveredId === project.id ? "scale-105" : "scale-100"
+                    }`}
                 />
                 <div
                   className="absolute inset-0 bg-primary origin-top"

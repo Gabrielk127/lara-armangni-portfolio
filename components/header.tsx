@@ -6,6 +6,7 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 import Image from "next/image"
+import { Button } from "@/components/ui/button"
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
@@ -61,17 +62,15 @@ export function Header() {
           ))}
         </ul>
 
-        <Link
-          href="#contact"
+        <Button
+          asChild
+          variant="outline"
           className={cn(
-            "hidden md:inline-flex items-center gap-2 text-sm px-5 py-2.5 transition-all duration-300",
-            scrolled
-              ? "bg-white text-foreground border border-foreground/20 hover:bg-foreground hover:text-white"
-              : "bg-white text-foreground border border-foreground/20 hover:bg-foreground hover:text-white",
+            "hidden md:inline-flex rounded-none bg-white text-foreground hover:bg-foreground hover:text-white transition-all duration-300 border-foreground/20",
           )}
         >
-          Get in touch
-        </Link>
+          <Link href="#contact">Get in touch</Link>
+        </Button>
 
         <button
           className="md:hidden z-50 transition-colors duration-300 text-white"
@@ -119,13 +118,15 @@ export function Header() {
             ))}
           </ul>
 
-          <Link
-            href="#contact"
-            className="inline-flex items-center justify-center gap-2 text-sm px-5 py-2.5 bg-white text-foreground border border-foreground/20 hover:bg-foreground hover:text-white transition-all duration-300 mb-4"
-            onClick={closeMobileMenu}
+          <Button
+            asChild
+            variant="outline"
+            className="inline-flex rounded-none bg-white text-foreground hover:bg-foreground hover:text-white transition-all duration-300 border-foreground/20 mb-4"
           >
-            Get in touch
-          </Link>
+            <Link href="#contact" onClick={closeMobileMenu}>
+              Get in touch
+            </Link>
+          </Button>
         </div>
       </div>
     </header>
