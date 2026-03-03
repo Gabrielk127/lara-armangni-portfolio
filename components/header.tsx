@@ -1,16 +1,24 @@
 "use client"
 
 import type React from "react"
-
-import { useState, useEffect } from "react"
+import { useState, useEffect, useCallback } from "react"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
-import Image from "next/image"
-import { Button } from "@/components/ui/button"
+import { motion, AnimatePresence } from "framer-motion"
+
+const navItems = [
+  { label: "Início", href: "#hero" },
+  { label: "Portfólio", href: "#about" },
+  { label: "Projetos", href: "#projects" },
+  { label: "Expertise", href: "#services" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Contato", href: "#contact" },
+]
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState("#hero")
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,9 +28,43 @@ export function Header() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  const closeMobileMenu = () => {
+  // Track active section on scroll
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(`#${entry.target.id}`)
+          }
+        })
+      },
+      { threshold: 0.3 },
+    )
+
+    const sectionIds = navItems.map((item) => item.href.replace("#", ""))
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+
+    return () => observer.disconnect()
+  }, [])
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden"
+    } else {
+      document.body.style.overflow = ""
+    }
+    return () => {
+      document.body.style.overflow = ""
+    }
+  }, [mobileMenuOpen])
+
+  const closeMobileMenu = useCallback(() => {
     setMobileMenuOpen(false)
-  }
+  }, [])
 
   const scrollToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()
@@ -30,105 +72,179 @@ export function Header() {
   }
 
   return (
-    <header
-      className={cn(
-        "fixed z-50 transition-all duration-500 my-0 py-0 rounded-none",
-        scrolled || mobileMenuOpen
-          ? "bg-primary backdrop-blur-md py-4 top-4 left-4 right-4 rounded-2xl"
-          : "bg-transparent py-4 top-0 left-0 right-0",
-      )}
-    >
-      <nav className="container mx-auto px-6 flex items-center justify-between md:px-[24]">
-        <Link href="/" className="flex items-center gap-2 group" onClick={scrollToTop}>
-          <Image src="/images/hously-logo.svg" alt="Hously" width={120} height={32} className="w-auto h-6" />
-        </Link>
-
-        <ul className="hidden md:flex items-center gap-10 text-sm tracking-wide">
-          {[
-            { label: "Home", href: "#hero" },
-            { label: "Philosophy", href: "#about" },
-            { label: "Projects", href: "#projects" },
-            { label: "What we do", href: "#services" },
-            { label: "FAQ", href: "#faq" },
-          ].map((item) => (
-            <li key={item.label}>
-              <Link
-                href={item.href}
-                className="hover:text-[rgb(251,146,60)] transition-colors duration-300 relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 hover:after:w-full after:bg-[rgb(251,146,60)] after:transition-all after:duration-300 text-white"
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <Button
-          asChild
-          variant="outline"
-          className={cn(
-            "hidden md:inline-flex rounded-none bg-white text-foreground hover:bg-foreground hover:text-white transition-all duration-300 border-foreground/20",
-          )}
-        >
-          <Link href="#contact">Get in touch</Link>
-        </Button>
-
-        <button
-          className="md:hidden z-50 transition-colors duration-300 text-white"
-          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        >
-          {mobileMenuOpen ? (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          ) : (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <line x1="4" y1="8" x2="20" y2="8" />
-              <line x1="4" y1="16" x2="20" y2="16" />
-            </svg>
-          )}
-        </button>
-      </nav>
-
-      <div
+    <>
+      <header
         className={cn(
-          "md:hidden overflow-hidden transition-all duration-300 ease-in-out",
-          mobileMenuOpen ? "max-h-[600px] opacity-100 mt-8" : "max-h-0 opacity-0",
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-700",
+          scrolled
+            ? "bg-background/80 backdrop-blur-xl border-b border-border/30"
+            : "bg-transparent",
         )}
       >
-        <div className="container mx-auto px-6">
-          <ul className="flex flex-col gap-6 mb-8">
-            {[
-              { label: "Home", href: "#hero" },
-              { label: "Philosophy", href: "#about" },
-              { label: "Projects", href: "#projects" },
-              { label: "What we do", href: "#services" },
-              { label: "FAQ", href: "#faq" },
-            ].map((item) => (
+        <nav className="container mx-auto px-6 md:px-12 flex items-center justify-between h-20">
+          {/* Logo / Name */}
+          <Link
+            href="/"
+            className="group flex flex-col"
+            onClick={scrollToTop}
+          >
+            <span className="text-lg md:text-xl font-medium tracking-tight text-foreground transition-colors duration-300">
+              Lara Armangni
+            </span>
+            <span className="text-[10px] tracking-[0.35em] uppercase text-muted-foreground/70 -mt-0.5">
+              Architect
+            </span>
+          </Link>
+
+          {/* Desktop Nav */}
+          <ul className="hidden lg:flex items-center gap-1">
+            {navItems.map((item) => (
               <li key={item.label}>
                 <Link
                   href={item.href}
-                  className="hover:text-[rgb(251,146,60)] transition-colors duration-300 text-white text-4xl font-light block"
-                  onClick={closeMobileMenu}
+                  className={cn(
+                    "relative px-4 py-2 text-xs tracking-[0.15em] uppercase transition-colors duration-300",
+                    activeSection === item.href
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
                 >
                   {item.label}
+                  {activeSection === item.href && (
+                    <motion.span
+                      layoutId="activeSection"
+                      className="absolute bottom-0 left-4 right-4 h-px bg-primary"
+                      transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                    />
+                  )}
                 </Link>
               </li>
             ))}
           </ul>
 
-          <Button
-            asChild
-            variant="outline"
-            className="inline-flex rounded-none bg-white text-foreground hover:bg-foreground hover:text-white transition-all duration-300 border-foreground/20 mb-4"
+          {/* Desktop CTA */}
+          <Link
+            href="#contact"
+            className={cn(
+              "hidden lg:inline-flex items-center gap-2 px-6 py-2.5 text-xs tracking-[0.15em] uppercase transition-all duration-500 border",
+              scrolled
+                ? "border-primary/40 text-foreground hover:bg-primary hover:text-primary-foreground"
+                : "border-foreground/20 text-foreground hover:border-foreground/60",
+            )}
           >
-            <Link href="#contact" onClick={closeMobileMenu}>
-              Get in touch
-            </Link>
-          </Button>
-        </div>
-      </div>
-    </header>
+            Fale comigo
+          </Link>
+
+          {/* Mobile hamburger */}
+          <button
+            className="lg:hidden z-[60] relative w-8 h-8 flex flex-col items-center justify-center"
+            aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            <span
+              className={cn(
+                "block w-6 h-px bg-foreground transition-all duration-500 absolute",
+                mobileMenuOpen ? "rotate-45 top-[15px]" : "top-[10px]",
+              )}
+            />
+            <span
+              className={cn(
+                "block w-4 h-px bg-foreground transition-all duration-500 absolute right-2",
+                mobileMenuOpen ? "opacity-0 translate-x-2" : "opacity-100 top-[16px]",
+              )}
+            />
+            <span
+              className={cn(
+                "block w-6 h-px bg-foreground transition-all duration-500 absolute",
+                mobileMenuOpen ? "-rotate-45 top-[15px]" : "top-[22px]",
+              )}
+            />
+          </button>
+        </nav>
+      </header>
+
+      {/* Mobile menu fullscreen overlay */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+            className="fixed inset-0 z-[55] bg-background flex flex-col justify-center px-8"
+          >
+            {/* Decorative line */}
+            <div className="absolute top-0 left-8 right-8 h-px bg-border/20 mt-20" />
+
+            <nav className="flex flex-col gap-2">
+              {navItems.map((item, index) => (
+                <motion.div
+                  key={item.label}
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -30 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: index * 0.08,
+                    ease: [0.25, 0.46, 0.45, 0.94] as const,
+                  }}
+                >
+                  <Link
+                    href={item.href}
+                    className={cn(
+                      "block py-3 text-4xl md:text-5xl font-light tracking-tight transition-all duration-300",
+                      activeSection === item.href
+                        ? "text-foreground"
+                        : "text-muted-foreground/50 hover:text-foreground hover:translate-x-3",
+                    )}
+                    onClick={closeMobileMenu}
+                  >
+                    <span className="flex items-baseline gap-4">
+                      <span className="text-xs tracking-[0.2em] text-muted-foreground/40 font-normal">
+                        0{index + 1}
+                      </span>
+                      {item.label}
+                    </span>
+                  </Link>
+                  <div className="h-px bg-border/10" />
+                </motion.div>
+              ))}
+            </nav>
+
+            {/* Mobile CTA */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 20 }}
+              transition={{ duration: 0.4, delay: 0.5 }}
+              className="mt-12"
+            >
+              <Link
+                href="#contact"
+                className="inline-flex items-center gap-3 px-8 py-4 border border-foreground/20 text-sm tracking-[0.2em] uppercase text-foreground hover:bg-foreground hover:text-background transition-all duration-500"
+                onClick={closeMobileMenu}
+              >
+                Fale comigo
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </Link>
+            </motion.div>
+
+            {/* Bottom info */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.6 }}
+              className="absolute bottom-8 left-8 right-8 flex justify-between items-end text-xs text-muted-foreground/40 tracking-wide"
+            >
+              <span>© 2025 Lara Armangni</span>
+              <span className="tracking-[0.2em] uppercase">Architecture</span>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   )
 }
