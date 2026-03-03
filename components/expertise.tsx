@@ -6,26 +6,26 @@ import { HighlightedText } from "./highlighted-text"
 
 const expertiseAreas = [
   {
-    title: "Residential Design",
-    description: "Creating homes that balance beauty with livability, where every space serves both form and function.",
+    title: "Design Residencial",
+    description: "Criando lares que equilibram beleza com habitabilidade, onde cada espaço serve tanto à forma quanto à função.",
     icon: Home,
   },
   {
-    title: "Commercial Architecture",
+    title: "Arquitetura Comercial",
     description:
-      "Designing workspaces that inspire productivity and reflect the values of forward-thinking organizations.",
+      "Projetando espaços de trabalho que inspiram produtividade e refletem os valores de organizações inovadoras.",
     icon: Building,
   },
   {
-    title: "Interior Architecture",
+    title: "Arquitetura de Interiores",
     description:
-      "Curating interiors that harmonize with their architectural shells, creating cohesive spatial experiences.",
+      "Curando interiores que harmonizam com suas estruturas arquitetônicas, criando experiências espaciais coesas.",
     icon: Armchair,
   },
   {
-    title: "Urban Planning",
+    title: "Planejamento Urbano",
     description:
-      "Shaping communities through thoughtful integration of public spaces, structures, and natural elements.",
+      "Moldando comunidades através da integração cuidadosa de espaços públicos, estruturas e elementos naturais.",
     icon: Trees,
   },
 ]
@@ -59,15 +59,15 @@ export function Expertise() {
     <section id="services" ref={sectionRef} className="py-32 md:py-29 bg-background text-foreground">
       <div className="container mx-auto px-6 md:px-12">
         <div className="max-w-3xl mb-20">
-          <p className="text-muted-foreground text-sm tracking-[0.3em] uppercase mb-6">What We Do</p>
+          <p className="text-muted-foreground text-sm tracking-[0.3em] uppercase mb-6">O que fazemos</p>
           <h2 className="text-6xl font-medium leading-[1.15] tracking-tight mb-6 text-balance lg:text-8xl">
-            <HighlightedText>Expertise</HighlightedText> refined
+            <HighlightedText>Expertise</HighlightedText> refinada
             <br />
-            through practice
+            pela prática
           </h2>
           <p className="text-muted-foreground text-lg leading-relaxed">
-            Every project draws from decades of collective experience, resulting in architecture that is both innovative
-            and timeless.
+            Cada projeto se baseia em décadas de experiência coletiva, resultando em uma arquitetura que é tanto inovadora
+            quanto atemporal.
           </p>
         </div>
 

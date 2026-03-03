@@ -5,34 +5,34 @@ import { Plus } from "lucide-react"
 
 const faqs = [
   {
-    question: "Where are your projects located?",
+    question: "Onde ficam seus projetos?",
     answer:
-      "While our studio is based in San Francisco, we work on projects throughout Northern California and select locations nationwide. We believe in creating architecture that responds to its specific context and community.",
+      "Nosso estúdio é baseado em São Paulo, mas trabalhamos em projetos em todo o Brasil e em localidades selecionadas internacionalmente. Acreditamos em criar arquitetura que responda ao seu contexto e comunidade específicos.",
   },
   {
-    question: "What is your design process timeline?",
+    question: "Qual é o prazo do processo de projeto?",
     answer:
-      "Project timelines vary based on scope and complexity. A typical residential project takes 6-12 months from initial concept to construction documentation. We work closely with clients to establish realistic timelines that allow for thoughtful design development.",
+      "Os prazos dos projetos variam conforme o escopo e a complexidade. Um projeto residencial típico leva de 6 a 12 meses, desde o conceito inicial até a documentação para construção. Trabalhamos em estreita colaboração com os clientes para estabelecer cronogramas realistas.",
   },
   {
-    question: "How do you approach sustainable design?",
+    question: "Como vocês abordam o design sustentável?",
     answer:
-      "Sustainability is integral to our practice, not an add-on. We prioritize passive design strategies, material selection, energy efficiency, and longevity. Every project is designed to minimize environmental impact while maximizing occupant comfort and connection to nature.",
+      "A sustentabilidade é parte integral da nossa prática, não um complemento. Priorizamos estratégias de design passivo, seleção de materiais, eficiência energética e durabilidade. Cada projeto é projetado para minimizar o impacto ambiental, maximizando o conforto e a conexão com a natureza.",
   },
   {
-    question: "What services do you offer?",
+    question: "Quais serviços vocês oferecem?",
     answer:
-      "We provide comprehensive architectural services including master planning, schematic design, design development, construction documentation, and construction administration. We can tailor our services to meet your project's specific needs.",
+      "Oferecemos serviços completos de arquitetura, incluindo planejamento geral, projeto esquemático, desenvolvimento de projeto, documentação para construção e acompanhamento de obra. Podemos adaptar nossos serviços para atender às necessidades específicas do seu projeto.",
   },
   {
-    question: "Do you work with existing structures?",
+    question: "Vocês trabalham com estruturas existentes?",
     answer:
-      "Absolutely. We enjoy the challenge of adaptive reuse and renovation projects. Whether it's a historic preservation or a modern addition, we approach existing structures with respect while bringing them into dialogue with contemporary living.",
+      "Com certeza. Gostamos do desafio de projetos de reuso adaptativo e reforma. Seja uma preservação histórica ou uma adição moderna, abordamos estruturas existentes com respeito, trazendo-as para um diálogo com a vida contemporânea.",
   },
   {
-    question: "How do we get started?",
+    question: "Como começamos?",
     answer:
-      "Begin with an initial consultation where we discuss your vision, site, budget, and timeline. This helps us understand if we're the right fit for your project. From there, we'll outline a customized scope of work and fee proposal.",
+      "Comece com uma consulta inicial onde discutimos sua visão, terreno, orçamento e cronograma. Isso nos ajuda a entender se somos a escolha certa para o seu projeto. A partir daí, elaboramos um escopo de trabalho e proposta de honorários personalizados.",
   },
 ]
 
@@ -49,7 +49,7 @@ export function FAQ() {
         <div className="max-w-3xl mb-16">
           <p className="text-muted-foreground text-sm tracking-[0.3em] uppercase mb-6">FAQ</p>
           <h2 className="text-6xl font-medium leading-[1.15] tracking-tight mb-6 text-balance lg:text-7xl">
-            Questions & Answers
+            Perguntas & Respostas
           </h2>
         </div>
 

@@ -7,9 +7,9 @@ import "./globals.css"
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Hously — Modern Architecture Experience",
+  title: "Lara Armangni — Arquitetura Moderna",
   description:
-    "We design spaces that elevate living. A refined architectural experience where form, light, and intention meet.",
+    "Projetamos espaços que elevam o viver. Uma experiência arquitetônica refinada onde forma, luz e intenção se encontram.",
   generator: "v0.app",
   icons: {
     icon: [
@@ -36,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <body className="font-sans antialiased bg-background text-foreground">
         {children}
         <Analytics />

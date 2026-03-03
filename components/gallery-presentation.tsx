@@ -7,32 +7,32 @@ import { HighlightedText } from "./highlighted-text"
 const galleryImages = [
   {
     src: "/images/project-1.jpg",
-    alt: "Residential architecture project",
+    alt: "Projeto de arquitetura residencial",
     span: "col-span-2 row-span-2",
   },
   {
     src: "/images/project-1.jpg",
-    alt: "Exterior design detail",
+    alt: "Detalhe de design exterior",
     span: "col-span-1 row-span-1",
   },
   {
     src: "/images/project-2.jpg",
-    alt: "Interior space design",
+    alt: "Design de espaço interior",
     span: "col-span-1 row-span-2",
   },
   {
     src: "/images/project-4.jpg",
-    alt: "Workspace architecture",
+    alt: "Arquitetura de espaço de trabalho",
     span: "col-span-1 row-span-1",
   },
   {
     src: "/images/project-3.jpg",
-    alt: "Architectural detail",
+    alt: "Detalhe arquitetônico",
     span: "col-span-1 row-span-1",
   },
   {
     src: "/images/project-4.jpg",
-    alt: "Modern architecture",
+    alt: "Arquitetura moderna",
     span: "col-span-2 row-span-1",
   }, {
     src: "/images/project-1.jpg",
@@ -84,8 +84,8 @@ export function GalleryPresentation() {
               <HighlightedText>Portfólio</HighlightedText>
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed max-w-md">
-              Architecture is more than structure — it's how we experience the
-              world. We create spaces that nurture the human spirit.
+              Arquitetura é mais do que estrutura — é como experimentamos o
+              mundo. Criamos espaços que nutrem o espírito humano.
             </p>
           </div>
 

@@ -1,5 +1,4 @@
 import Link from "next/link"
-import Image from "next/image"
 
 export function Footer() {
   return (
@@ -9,36 +8,36 @@ export function Footer() {
           {/* Brand */}
           <div className="md:col-span-2">
             <Link href="/" className="inline-block mb-6">
-              <Image src="/images/hously-logo.svg" alt="Hously" width={120} height={32} className="w-auto h-6" />
+              <span className="text-xl font-medium tracking-tight text-foreground">Lara Armangni</span>
             </Link>
             <p className="text-muted-foreground leading-relaxed max-w-sm">
-              We design spaces that elevate living. A refined architectural experience where form, light, and intention
-              meet.
+              Projetamos espaços que elevam o viver. Uma experiência arquitetônica refinada onde forma, luz e intenção
+              se encontram.
             </p>
           </div>
 
           {/* Navigation */}
           <div>
-            <h4 className="text-sm font-medium mb-4">Studio</h4>
+            <h4 className="text-sm font-medium mb-4">Estúdio</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li>
                 <Link href="#projects" className="hover:text-foreground transition-colors">
-                  Projects
+                  Projetos
                 </Link>
               </li>
               <li>
                 <Link href="#about" className="hover:text-foreground transition-colors">
-                  About
+                  Sobre
                 </Link>
               </li>
               <li>
                 <Link href="#services" className="hover:text-foreground transition-colors">
-                  Services
+                  Serviços
                 </Link>
               </li>
               <li>
                 <Link href="#contact" className="hover:text-foreground transition-colors">
-                  Contact
+                  Contato
                 </Link>
               </li>
             </ul>
@@ -46,7 +45,7 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-sm font-medium mb-4">Connect</h4>
+            <h4 className="text-sm font-medium mb-4">Conecte-se</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li>
                 <a href="mailto:hello@hously.com" className="hover:text-foreground transition-colors">
@@ -74,13 +73,13 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="pt-8 border-t border-border flex flex-col md:flex-row md:items-center justify-between gap-4 text-sm text-muted-foreground">
-          <p>© 2025 Hously. All rights reserved.</p>
+          <p>© 2025 Lara Armangni. Todos os direitos reservados.</p>
           <div className="flex gap-6">
             <Link href="#" className="hover:text-foreground transition-colors">
-              Privacy
+              Privacidade
             </Link>
             <Link href="#" className="hover:text-foreground transition-colors">
-              Terms
+              Termos
             </Link>
           </div>
         </div>

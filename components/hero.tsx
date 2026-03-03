@@ -123,7 +123,7 @@ export function Hero() {
       <div className="absolute inset-0 z-0">
         <img
           src="/hero-desk.png"
-          alt="Minimalist architectural interior"
+          alt="Interior arquitetônico minimalista"
           className="w-full h-full object-cover object-center"
         />
       </div>
@@ -139,7 +139,7 @@ export function Hero() {
         }}
       >
         <div className="mb-72 md:mb-60 lg:mb-80">
-          <p className="text-sm tracking-[0.3em] uppercase text-center text-primary mb-0">{"ARCHITECT"}</p>
+          <p className="text-sm tracking-[0.3em] uppercase text-center text-primary mb-0">{"ARQUITETA"}</p>
 
           <h1
             ref={titleRef}
@@ -161,7 +161,7 @@ export function Hero() {
       >
         <img
           src="/hero-desk.png"
-          alt="Marble kitchen island detail"
+          alt="Detalhe de ilha de cozinha em mármore"
           className="w-full h-full object-cover object-center"
         />
       </div>
