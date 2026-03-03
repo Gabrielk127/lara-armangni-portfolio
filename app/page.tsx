@@ -1,6 +1,6 @@
 import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
-import { Philosophy } from "@/components/philosophy"
+import { GalleryPresentation } from "@/components/gallery-presentation"
 import { Projects } from "@/components/projects"
 import { Expertise } from "@/components/expertise"
 import { FAQ } from "@/components/faq"
@@ -12,7 +12,7 @@ export default function Home() {
     <main className="min-h-screen">
       <Header />
       <Hero />
-      <Philosophy />
+      <GalleryPresentation />
       <Projects />
       <Expertise />
       <FAQ />
